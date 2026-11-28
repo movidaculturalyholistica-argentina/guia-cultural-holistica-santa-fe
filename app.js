@@ -353,3 +353,38 @@ area?.addEventListener('change', renderDirectory);
 localidad?.addEventListener('change', renderDirectory);
 
 loadProfessionals();
+
+
+// Formulario de inscripción: interacción visual aislada.
+// El envío permanece bloqueado hasta verificar el contrato real de Movida Gestión.
+const signupModal = document.querySelector('#formulario-inscripcion');
+const signupForm = document.querySelector('#signup-form');
+const signupPlan = document.querySelector('#signup-plan');
+const signupStatus = document.querySelector('#signup-status');
+const closeSignup = () => {
+  signupModal?.classList.remove('is-open');
+  signupModal?.setAttribute('aria-hidden','true');
+  document.body.classList.remove('signup-open');
+};
+document.querySelectorAll('[data-plan]').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    if (signupPlan) signupPlan.value = link.dataset.plan || '';
+    signupModal?.classList.add('is-open');
+    signupModal?.setAttribute('aria-hidden','false');
+    document.body.classList.add('signup-open');
+    signupModal?.querySelector('input')?.focus();
+  });
+});
+document.querySelector('.signup-close')?.addEventListener('click', closeSignup);
+signupModal?.addEventListener('click', event => {
+  if (event.target === signupModal) closeSignup();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && signupModal?.classList.contains('is-open')) closeSignup();
+});
+signupForm?.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!signupForm.reportValidity()) return;
+  if (signupStatus) signupStatus.textContent = 'Tus datos están completos. El envío todavía no está habilitado: estamos verificando la conexión segura con Movida Gestión para que tu solicitud llegue correctamente.';
+});
