@@ -50,17 +50,25 @@
         <label class="signup-wide">Nombre público o nombre del espacio<input name="public_name" required></label>
         <label>Área<select name="area" required><option value="">Seleccioná</option><option value="Cultural">Cultural</option><option value="Holística">Holística</option><option value="Ambas">Ambas</option></select></label>
         <label>Disciplinas o rubro<input name="disciplines" required></label>
-        <label class="signup-wide">Descripción breve<textarea name="description" rows="3" required></textarea></label>
+        <label class="signup-wide">Descripción breve<textarea name="description" rows="3" minlength="30" required></textarea></label>
         <label>Sitio web (opcional)<input name="website" type="url"></label>
         <label>Instagram (opcional)<input name="instagram"></label>
         <label>Facebook (opcional)<input name="facebook"></label>
         <label class="signup-wide">Modalidad de participación<select name="plan" id="signup-plan" required><option value="">Seleccioná una modalidad</option><option>Presencia Básica</option><option>Presencia Destacada</option><option>Movida en Video</option><option>Presencia integral</option></select></label>
       </div>
-      <label class="signup-consent"><input type="checkbox" name="terms" required> Acepto las condiciones de participación y confirmo que los datos enviados son correctos.</label>
-      <label class="signup-consent"><input type="checkbox" name="publication" required> Autorizo a Movida a publicar los datos profesionales que correspondan a la modalidad elegida.</label>
+      <div class="signup-consent signup-legal">
+        <label>
+          <input type="checkbox" name="authorization_accepted" value="true" required>
+          <span><strong>Autorización para publicación en la Guía Cultural y Holística de Santa Fe</strong><br>
+          Autorizo expresamente a Movida Cultural y Holística a recibir, revisar y, una vez aprobada mi solicitud, publicar los datos, la descripción profesional, las disciplinas, los enlaces y las imágenes que proporciono para integrar la Guía Cultural y Holística de Santa Fe.<br><br>
+          Declaro que la información enviada es veraz y que cuento con autorización para compartir los materiales suministrados.<br><br>
+          Comprendo que el envío de la solicitud no garantiza su aprobación ni su publicación. La decisión final corresponde exclusivamente a Movida Cultural y Holística.<br><br>
+          Esta autorización se limita a la participación en la Guía Cultural y Holística de Santa Fe.</span>
+        </label>
+      </div>
       <p class="signup-privacy">Tus datos privados no se publican automáticamente. La solicitud queda sujeta a revisión.</p>
       <button class="btn btn-primary signup-submit" type="submit">Continuar con mi solicitud</button>
-      <p class="signup-status" id="signup-status" role="status">Formulario en preparación: el envío se habilitará cuando terminemos la conexión segura con Movida Gestión.</p>
+      <p class="signup-status" id="signup-status" role="status">Tu solicitud será recibida por Movida Gestión y quedará pendiente de revisión y aprobación.</p>
     </form>
   </div>
 </section>
