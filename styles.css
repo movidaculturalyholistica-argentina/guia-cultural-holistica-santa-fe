@@ -99,3 +99,9 @@
 .video-player{display:flex;align-items:center;justify-content:center;aspect-ratio:5/6;width:100%;max-width:390px;height:auto;background:#17221d;overflow:hidden;border-radius:8px;box-shadow:0 20px 55px #25382e30}
 .video-player iframe{display:block;flex:0 0 auto;width:100%;height:auto;aspect-ratio:16/9;border:0}
 @media(max-width:620px){.video-player{width:min(100%,340px);max-width:none;aspect-ratio:5/6;align-self:center}}
+
+
+/* Presentación rectangular del logo institucional: conservar archivo, proporciones y colores originales */
+.footer-brand .movida-logo{width:250px;height:112px;max-width:100%;display:flex;align-items:center;justify-content:center;padding:6px 14px;border:1px solid #ffffff45;border-radius:4px;background:transparent}
+.footer-brand .movida-logo img{width:auto;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
+@media(max-width:620px){.footer-brand .movida-logo{width:250px;height:112px}}
