@@ -1,5 +1,6 @@
 
 const API_URL = 'https://gestion.movidaculturalyholistica.com.ar/api/professionals/public';
+const APPLICATION_URL = 'https://gestion.movidaculturalyholistica.com.ar/api/professionals';
 
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
@@ -353,3 +354,91 @@ area?.addEventListener('change', renderDirectory);
 localidad?.addEventListener('change', renderDirectory);
 
 loadProfessionals();
+
+
+// Formulario de inscripción conectado con Movida Gestión.
+const signupModal = document.querySelector('#formulario-inscripcion');
+const signupForm = document.querySelector('#signup-form');
+const signupPlan = document.querySelector('#signup-plan');
+const signupStatus = document.querySelector('#signup-status');
+const closeSignup = () => {
+  signupModal?.classList.remove('is-open');
+  signupModal?.setAttribute('aria-hidden','true');
+  document.body.classList.remove('signup-open');
+};
+document.querySelectorAll('[data-plan]').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    if (signupPlan) signupPlan.value = link.dataset.plan || '';
+    signupModal?.classList.add('is-open');
+    signupModal?.setAttribute('aria-hidden','false');
+    document.body.classList.add('signup-open');
+    signupModal?.querySelector('input')?.focus();
+  });
+});
+document.querySelector('.signup-close')?.addEventListener('click', closeSignup);
+signupModal?.addEventListener('click', event => {
+  if (event.target === signupModal) closeSignup();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && signupModal?.classList.contains('is-open')) closeSignup();
+});
+signupForm?.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!signupForm.reportValidity()) return;
+
+  const form = new FormData(signupForm);
+  const areaMap = { Cultural: 'cultural', Holística: 'holistica', Ambas: 'ambas' };
+  const planMap = {
+    'Presencia Básica': 'basic',
+    'Presencia Destacada': 'featured_monthly',
+    'Movida en Video': 'video_once',
+    'Presencia integral': 'featured_video_combo'
+  };
+  const disciplines = String(form.get('disciplines') || '')
+    .split(/[,;\\n]+/)
+    .map(value => value.trim())
+    .filter(Boolean);
+
+  const payload = {
+    public_name: String(form.get('public_name') || '').trim(),
+    profile_type: String(form.get('profile_type') || 'professional'),
+    province: String(form.get('province') || 'Santa Fe').trim(),
+    email: String(form.get('email') || '').trim(),
+    phone: String(form.get('whatsapp') || '').trim(),
+    whatsapp: String(form.get('whatsapp') || '').trim(),
+    locality: String(form.get('locality') || '').trim(),
+    area: areaMap[String(form.get('area') || '')],
+    disciplines,
+    presentation: String(form.get('description') || '').trim(),
+    website: String(form.get('website') || '').trim(),
+    instagram: String(form.get('instagram') || '').trim(),
+    facebook: String(form.get('facebook') || '').trim(),
+    offer_code: planMap[String(form.get('plan') || '')],
+    authorization_accepted: form.get('authorization_accepted') === 'true'
+  };
+
+  const submit = signupForm.querySelector('[type="submit"]');
+  if (submit) submit.disabled = true;
+  if (signupStatus) signupStatus.textContent = 'Enviando tu solicitud a Movida Gestión…';
+
+  try {
+    const response = await fetch(APPLICATION_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(result.error || 'No pudimos recibir la solicitud. Revisá los datos e intentá nuevamente.');
+    }
+
+    signupForm.reset();
+    if (signupStatus) signupStatus.textContent =
+      result.message || 'Solicitud recibida. Quedará pendiente de revisión y aprobación de Movida Cultural y Holística.';
+  } catch (error) {
+    if (signupStatus) signupStatus.textContent = error.message || 'No pudimos enviar la solicitud. Intentá nuevamente.';
+  } finally {
+    if (submit) submit.disabled = false;
+  }
+});
