@@ -88,3 +88,22 @@
  .video-copy h2{font-size:33px}
  .video-requirements{font-size:11px}
 }
+
+/* FORMULARIO DE INSCRIPCIÓN — VISTA PREPARADA EN RAMA AISLADA */
+.signup-modal{display:none;position:fixed;inset:0;z-index:1000;background:#17291fbd;padding:24px;overflow-y:auto;align-items:flex-start;justify-content:center}
+.signup-modal.is-open{display:flex}
+.signup-panel{position:relative;width:min(760px,100%);margin:auto;background:var(--paper);padding:clamp(24px,5vw,48px);border-radius:8px;box-shadow:0 24px 80px #0004}
+.signup-close{position:absolute;right:18px;top:12px;border:0;background:transparent;color:var(--deep);font-size:32px;cursor:pointer}
+.signup-panel h2{font:800 clamp(28px,4vw,40px)/1.12 var(--display);color:var(--deep);margin:14px 35px 12px 0}
+.signup-intro,.signup-privacy{font-size:13px;color:#667064;line-height:1.6}
+.signup-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.signup-fields label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;color:var(--deep)}
+.signup-fields input,.signup-fields select,.signup-fields textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:4px;background:#fffdf8;padding:12px;font:400 13px var(--body);color:var(--deep)}
+.signup-fields input:focus,.signup-fields select:focus,.signup-fields textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.signup-wide{grid-column:1/-1}
+.signup-consent{display:flex;align-items:flex-start;gap:9px;margin:13px 0;font-size:11px;line-height:1.5;color:#4f5b50}
+.signup-consent input{margin-top:2px}
+.signup-submit{margin-top:12px}
+.signup-status{font-size:11px;color:#77796d;line-height:1.5;margin-top:12px}
+body.signup-open{overflow:hidden}
+@media(max-width:560px){.signup-modal{padding:10px}.signup-panel{padding:26px 18px}.signup-fields{grid-template-columns:1fr;gap:12px}.signup-wide{grid-column:auto}}
