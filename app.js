@@ -402,7 +402,7 @@ signupForm?.addEventListener('submit', async event => {
 
   const payload = {
     public_name: String(form.get('public_name') || '').trim(),
-    profile_type: String(form.get('profile_type') || 'professional'),
+    profile_type: String(form.get('profile_type') || 'person'),
     province: String(form.get('province') || 'Santa Fe').trim(),
     email: String(form.get('email') || '').trim(),
     phone: String(form.get('whatsapp') || '').trim(),
