@@ -383,8 +383,60 @@ signupModal?.addEventListener('click', event => {
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && signupModal?.classList.contains('is-open')) closeSignup();
 });
-signupForm?.addEventListener('submit', event => {
+signupForm?.addEventListener('submit', async event => {
   event.preventDefault();
   if (!signupForm.reportValidity()) return;
-  if (signupStatus) signupStatus.textContent = 'Tus datos están completos. El envío todavía no está habilitado: estamos verificando la conexión segura con Movida Gestión para que tu solicitud llegue correctamente.';
+
+  const form = new FormData(signupForm);
+  const areaMap = { Cultural: 'cultural', Holística: 'holistica', Ambas: 'ambas' };
+  const planMap = {
+    'Presencia Básica': 'basic',
+    'Presencia Destacada': 'featured_monthly',
+    'Movida en Video': 'video_once',
+    'Presencia integral': 'featured_video_combo'
+  };
+  const disciplines = String(form.get('disciplines') || '')
+    .split(/[,;\\n]+/)
+    .map(value => value.trim())
+    .filter(Boolean);
+
+  const payload = {
+    public_name: String(form.get('public_name') || '').trim(),
+    email: String(form.get('email') || '').trim(),
+    phone: String(form.get('whatsapp') || '').trim(),
+    whatsapp: String(form.get('whatsapp') || '').trim(),
+    locality: String(form.get('locality') || '').trim(),
+    area: areaMap[String(form.get('area') || '')],
+    disciplines,
+    presentation: String(form.get('description') || '').trim(),
+    website: String(form.get('website') || '').trim(),
+    instagram: String(form.get('instagram') || '').trim(),
+    facebook: String(form.get('facebook') || '').trim(),
+    offer_code: planMap[String(form.get('plan') || '')],
+    authorization_accepted: form.get('authorization_accepted') === 'true'
+  };
+
+  const submit = signupForm.querySelector('[type="submit"]');
+  if (submit) submit.disabled = true;
+  if (signupStatus) signupStatus.textContent = 'Enviando tu solicitud a Movida Gestión…';
+
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(result.error || 'No pudimos recibir la solicitud. Revisá los datos e intentá nuevamente.');
+    }
+
+    signupForm.reset();
+    if (signupStatus) signupStatus.textContent =
+      result.message || 'Solicitud recibida. Quedará pendiente de revisión y aprobación de Movida Cultural y Holística.';
+  } catch (error) {
+    if (signupStatus) signupStatus.textContent = error.message || 'No pudimos enviar la solicitud. Intentá nuevamente.';
+  } finally {
+    if (submit) submit.disabled = false;
+  }
 });
