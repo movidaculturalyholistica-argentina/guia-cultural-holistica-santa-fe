@@ -53,13 +53,22 @@ Al enviar:
 5. Mostrar confirmación de recepción, sin prometer aprobación ni publicación.
 6. Crear en Movida Gestión una solicitud pendiente de revisión.
 
-## Reglas administrativas
+## Reglas administrativas — aprobación exclusiva de Movida
 
-- La aprobación es manual.
-- Una solicitud gratuita no requiere orden de pago.
-- Una solicitud paga queda pendiente de pago según el proceso que defina Movida.
-- El perfil solo se publica cuando se cumplen aprobación, pago (si corresponde) y autorización.
-- La edición o rechazo debe quedar registrada.
+La aprobación manual es una regla institucional obligatoria para **todas** las solicitudes, sin excepción:
+
+- Toda solicitud, gratuita o paga, llega a Movida Gestión y queda pendiente de revisión.
+- Ninguna solicitud se aprueba, activa ni publica automáticamente.
+- La aprobación o el rechazo los decide exclusivamente la responsable de Movida, después de revisar la información completa y los consentimientos.
+- **Participación gratuita:** no requiere pago, pero igualmente queda pendiente de revisión y aprobación expresa de Movida.
+- **Participación paga:** debe quedar disponible en Movida Gestión la información completa de la solicitud y el comprobante de pago para que Movida pueda verificarlo. Recibir un comprobante o confirmar un pago no equivale a aprobar la participación.
+- La solicitud paga solo puede pasar a aprobación final cuando Movida haya podido revisar los datos, los consentimientos, la modalidad y el comprobante.
+- El pago nunca dispara aprobación ni publicación automática.
+- Solo después de la aprobación expresa de Movida, y una vez cumplidos los requisitos de pago cuando correspondan, podrá publicarse el perfil.
+- Los consentimientos aceptados, su fecha y versión deben quedar registrados y visibles para la revisión.
+- Toda aprobación, rechazo o pedido de corrección debe quedar registrado en Movida Gestión.
+
+Los estados del sistema deben distinguir, como mínimo, entre solicitud recibida, pendiente de comprobante/verificación de pago (cuando corresponda), pendiente de aprobación de Movida, aprobada y rechazada. Ningún estado previo a «aprobada» habilita la publicación.
 
 ## Contrato de integración pendiente de verificar
 
