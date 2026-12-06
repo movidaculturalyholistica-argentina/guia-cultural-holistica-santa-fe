@@ -387,11 +387,11 @@ const commercialImagesWrap = document.querySelector('#commercial-images-wrap');
 const commercialImagesHelp = document.querySelector('#commercial-images-help');
 const commercialImagesInput = document.querySelector('#commercial-form input[name="images"]');
 const commercialBilling = document.querySelector('#commercial-billing');
-const commercialPaymentSelect = commercialForm?.querySelector('[name="payment_method"]');
+const commercialPaymentSelect = document.querySelector('#commercial-form [name="payment_method"]');
 const commercialPaymentDetails = document.querySelector('#commercial-payment-details');
 const commercialPrice = document.querySelector('#commercial-price');
-const commercialProofInput = commercialForm?.querySelector('[name="payment_proof"]');
-const commercialSubmit = commercialForm?.querySelector('[type="submit"]');
+const commercialProofInput = document.querySelector('#commercial-form [name="payment_proof"]');
+const commercialSubmit = document.querySelector('#commercial-form [type="submit"]');
 
 // Configuración de cobros exclusiva de la ruta comercial de la Guía.
 // Se habilita cada medio únicamente cuando se cargan sus datos reales.
