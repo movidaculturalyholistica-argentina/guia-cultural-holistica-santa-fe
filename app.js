@@ -23,6 +23,18 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 
 const style = document.createElement('style');
 style.textContent = `
+.commercial-price-panel,.commercial-payment-details {
+  grid-column:1/-1;
+  padding:16px 18px;
+  border:1px solid #d6cbb9;
+  background:#f7f4ec;
+  color:#263e32;
+  line-height:1.55;
+}
+.commercial-price-panel p,.commercial-payment-details p { margin:8px 0 0; }
+.commercial-payment-details img { display:block; max-width:240px; max-height:240px; object-fit:contain; margin:14px 0; }
+.commercial-payment-details a { display:inline-block; margin-top:12px; color:#263e32; font-weight:700; text-decoration:underline; }
+#commercial-form [type="submit"]:disabled { opacity:.55; cursor:not-allowed; }
 .directory-grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -374,6 +386,94 @@ const commercialVideoWrap = document.querySelector('#commercial-video-wrap');
 const commercialImagesWrap = document.querySelector('#commercial-images-wrap');
 const commercialImagesHelp = document.querySelector('#commercial-images-help');
 const commercialImagesInput = document.querySelector('#commercial-form input[name="images"]');
+const commercialBilling = document.querySelector('#commercial-billing');
+const commercialPaymentSelect = commercialForm?.querySelector('[name="payment_method"]');
+const commercialPaymentDetails = document.querySelector('#commercial-payment-details');
+const commercialPrice = document.querySelector('#commercial-price');
+const commercialProofInput = commercialForm?.querySelector('[name="payment_proof"]');
+const commercialSubmit = commercialForm?.querySelector('[type="submit"]');
+
+// Configuración de cobros exclusiva de la ruta comercial de la Guía.
+// Se habilita cada medio únicamente cuando se cargan sus datos reales.
+const COMMERCIAL_PAYMENT_CONFIG = {
+  bank_transfer: { label: 'Transferencia bancaria', enabled: false, holder: '', alias: '', cbu: '', instructions: '' },
+  mercado_pago_qr: { label: 'QR de Mercado Pago', enabled: false, qr_image: '', instructions: '' },
+  mercado_pago_card: { label: 'Tarjeta mediante Mercado Pago', enabled: false, payment_url: '', instructions: '' },
+  modo: { label: 'MODO', enabled: false, payment_url: '', qr_image: '', instructions: '' }
+};
+
+const commercialPriceFor = () => {
+  const plan = commercialPlan?.value || '';
+  const billing = commercialBilling?.value || 'monthly';
+  if (plan === 'featured_monthly') return billing === 'annual' ? '$200.000 por 12 meses' : '$20.000 por mes';
+  if (plan === 'video_once') return '$50.000 · pago único';
+  if (plan === 'featured_video_combo') return '$65.000 el primer mes; luego $20.000 por mes';
+  return 'Elegí una modalidad para ver el importe.';
+};
+
+function refreshCommercialPaymentOptions() {
+  if (!commercialPaymentSelect) return;
+  const selected = commercialPaymentSelect.value;
+  commercialPaymentSelect.replaceChildren(new Option('Seleccioná un medio de pago', ''));
+  Object.entries(COMMERCIAL_PAYMENT_CONFIG).forEach(([key, config]) => {
+    if (!config.enabled) return;
+    commercialPaymentSelect.add(new Option(config.label, key));
+  });
+  commercialPaymentSelect.value = COMMERCIAL_PAYMENT_CONFIG[selected]?.enabled ? selected : '';
+  if (commercialPaymentDetails) {
+    commercialPaymentDetails.replaceChildren();
+    const active = Object.values(COMMERCIAL_PAYMENT_CONFIG).some(option => option.enabled);
+    commercialPaymentDetails.textContent = active
+      ? 'Elegí un medio para ver las instrucciones y los datos de pago.'
+      : 'Los medios de pago todavía están en preparación. No se puede enviar una solicitud comercial hasta que Movida habilite y publique los datos reales de cobro.';
+  }
+  if (commercialProofInput) commercialProofInput.disabled = true;
+  if (commercialSubmit) commercialSubmit.disabled = true;
+}
+
+function renderCommercialPaymentDetails() {
+  const key = commercialPaymentSelect?.value || '';
+  const config = COMMERCIAL_PAYMENT_CONFIG[key];
+  if (commercialPaymentDetails) commercialPaymentDetails.replaceChildren();
+  if (!config?.enabled || !commercialPaymentDetails) {
+    if (commercialProofInput) commercialProofInput.disabled = true;
+    if (commercialSubmit) commercialSubmit.disabled = true;
+    return;
+  }
+  const heading = document.createElement('strong');
+  heading.textContent = config.label;
+  commercialPaymentDetails.appendChild(heading);
+  const addLine = (label, value) => {
+    if (!value) return;
+    const line = document.createElement('p');
+    line.textContent = label ? label + ': ' + value : value;
+    commercialPaymentDetails.appendChild(line);
+  };
+  addLine('', config.instructions);
+  addLine('Titular', config.holder);
+  addLine('Alias', config.alias);
+  addLine('CBU', config.cbu);
+  if (config.qr_image) {
+    const image = document.createElement('img');
+    image.src = config.qr_image;
+    image.alt = 'Código QR para realizar el pago';
+    image.loading = 'lazy';
+    commercialPaymentDetails.appendChild(image);
+  }
+  if (config.payment_url) {
+    const link = document.createElement('a');
+    link.href = config.payment_url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Abrir plataforma de pago';
+    commercialPaymentDetails.appendChild(link);
+  }
+  const note = document.createElement('p');
+  note.textContent = 'Una vez realizado el pago, adjuntá el comprobante. El pago será verificado manualmente por Movida.';
+  commercialPaymentDetails.appendChild(note);
+  if (commercialProofInput) commercialProofInput.disabled = false;
+  if (commercialSubmit) commercialSubmit.disabled = false;
+}
 const closeCommercial = () => {
   commercialModal?.classList.remove('is-open');
   commercialModal?.setAttribute('aria-hidden', 'true');
@@ -400,7 +500,14 @@ function updateCommercialFields() {
     const videoInput = commercialVideoWrap.querySelector('input');
     if (videoInput) videoInput.required = hasVideo;
   }
+  if (commercialPrice) commercialPrice.textContent = commercialPriceFor();
+  refreshCommercialPaymentOptions();
 }
+commercialBilling?.addEventListener('change', () => {
+  if (commercialPrice) commercialPrice.textContent = commercialPriceFor();
+});
+commercialPaymentSelect?.addEventListener('change', renderCommercialPaymentDetails);
+refreshCommercialPaymentOptions();
 commercialPlan?.addEventListener('change', updateCommercialFields);
 document.querySelectorAll('[data-plan]').forEach(link => {
   link.addEventListener('click', event => {
@@ -508,6 +615,7 @@ commercialForm?.addEventListener('submit', async event => {
   const plan = String(source.get('plan') || '');
   const billing = String(source.get('billing_cycle') || 'monthly');
   const paymentMethod = String(source.get('payment_method') || '');
+  const paymentConfig = COMMERCIAL_PAYMENT_CONFIG[paymentMethod];
   const proof = source.get('payment_proof');
   const images = commercialForm.querySelector('input[name="images"]')?.files;
   const videoUrl = String(source.get('video_url') || '').trim();
@@ -518,8 +626,8 @@ commercialForm?.addEventListener('submit', async event => {
     if (commercialStatus) commercialStatus.textContent = 'Seleccioná una modalidad comercial válida.';
     return;
   }
-  if (!proof || !proof.size) {
-    if (commercialStatus) commercialStatus.textContent = 'Adjuntá el comprobante de pago para continuar.';
+  if (!proof || !proof.size || commercialProofInput?.disabled) {
+    if (commercialStatus) commercialStatus.textContent = 'Primero elegí un medio habilitado, consultá sus instrucciones y luego adjuntá el comprobante.';
     return;
   }
   if (proof.size > 3 * 1024 * 1024) {
@@ -542,8 +650,8 @@ commercialForm?.addEventListener('submit', async event => {
     if (commercialStatus) commercialStatus.textContent = 'Ingresá el enlace al video para continuar.';
     return;
   }
-  if (!paymentMethod) {
-    if (commercialStatus) commercialStatus.textContent = 'Seleccioná el medio de pago.';
+  if (!paymentMethod || !paymentConfig?.enabled) {
+    if (commercialStatus) commercialStatus.textContent = 'Todavía no hay un medio de pago habilitado. Movida debe configurar los datos reales antes de recibir solicitudes comerciales.';
     return;
   }
 
