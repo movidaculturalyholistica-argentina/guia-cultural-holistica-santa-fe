@@ -98,3 +98,13 @@ Antes de conectar el segundo formulario se requiere:
 - Los comprobantes serán los únicos adjuntos comerciales previstos para almacenamiento temporal privado, con límite reducido, acceso administrativo y política de eliminación/retención definida antes de habilitar la carga.
 - No aumentar el límite global de Nginx ni reservar espacio adicional para la Guía sin una necesidad técnica demostrada y aprobación de Movida.
 - La capacidad libre del VPS debe preservarse para el crecimiento de Movida Gestión y sus demás módulos.
+
+## Interfaz comercial preparada en rama (06/12/2026)
+
+- Se agregó un segundo modal y un segundo formulario comercial; el HTML ahora contiene exactamente dos formularios.
+- El formulario existente quedó limitado a Presencia Básica. Su manejador, payload JSON y endpoint actual no se modificaron.
+- Los CTA de Destacada, Movida en Video y Destacada + Video abren el mismo modal comercial y preseleccionan la modalidad.
+- Periodicidad aparece solo para Destacada y el combo; el enlace externo al video aparece y es obligatorio solo para Video y el combo.
+- Se incorporaron campos de medio de pago y comprobante como estructura visual.
+- **El envío comercial permanece deshabilitado** porque todavía no existe el endpoint multipart ni el soporte administrativo de comprobantes en Movida Gestión.
+- Esta preparación está únicamente en la rama de trabajo; no se publicó ni se desplegó.
