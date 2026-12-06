@@ -108,14 +108,17 @@
         <label class="signup-wide" id="commercial-video-wrap" hidden>Enlace al video (3 a 5 minutos, ya grabado y editado)<input name="video_url" type="url" placeholder="https://..." ></label>
         <label class="signup-wide" id="commercial-images-wrap" hidden>Fotografías para tu ficha profesional (hasta 8 imágenes JPG, PNG o WEBP)<input name="images" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple></label>
         <p class="signup-privacy signup-wide" id="commercial-images-help" hidden>Estas fotografías se utilizan únicamente para las modalidades pagas con Presencia Destacada. La inscripción Básica gratuita no solicita imágenes.</p>
+        <div class="signup-wide commercial-price-panel">
+          <strong>Importe de esta modalidad</strong>
+          <p id="commercial-price">Elegí una modalidad para ver el importe.</p>
+        </div>
         <label class="signup-wide">Medio de pago<select name="payment_method" required>
-          <option value="">Seleccioná un medio de pago</option>
-          <option value="mercado_pago_qr">QR de Mercado Pago</option>
-          <option value="bank_transfer">Transferencia bancaria</option>
-          <option value="modo">MODO</option>
-          <option value="mercado_pago_card">Tarjeta mediante Mercado Pago</option>
+          <option value="">Medios de pago en preparación</option>
         </select></label>
-        <label class="signup-wide">Comprobante de pago (JPG, PNG o PDF)<input name="payment_proof" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" required></label>
+        <div class="signup-wide commercial-payment-details" id="commercial-payment-details" aria-live="polite">
+          Los medios de pago todavía están en preparación. No se puede enviar una solicitud comercial hasta que Movida habilite y publique los datos reales de cobro.
+        </div>
+        <label class="signup-wide">Comprobante de pago (JPG, PNG o PDF)<input name="payment_proof" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" required disabled></label>
       </div>
       <div class="signup-consent signup-legal">
         <label><input type="checkbox" name="authorization_accepted" value="true" required>
@@ -167,6 +170,6 @@
 
 <a class="whatsapp-float" href="https://wa.me/5492944247182" target="_blank" rel="noopener" aria-label="Contactar a Movida por WhatsApp">✆</a>
 
-<script src="app.js?v=20261206-comercial"></script>
+<script src="app.js?v=20261206-pagos-preparados"></script>
 </body>
 </html>
