@@ -58,3 +58,32 @@ Antes de conectar el segundo formulario se requiere:
 - No se modificó el sitio publicado, el VPS ni la base de datos.
 - No se implementó aún el endpoint de carga ni la interfaz de administración de archivos.
 - No configurar un QR ni datos bancarios hasta que Movida proporcione y confirme los datos exactos.
+
+## Auditoría del frontend existente (06/12/2026)
+
+### Hallazgos verificados en la rama
+
+- La página presenta cuatro tarjetas comerciales/participativas: Básica, Destacada, Movida en Video y Presencia integral.
+- Los enlaces de las cuatro tarjetas y los CTA de la sección audiovisual usan actualmente `data-plan` y abren el mismo modal `#formulario-inscripcion`.
+- En `app.js`, ese único formulario construye un JSON y envía todas las solicitudes a `POST /api/professionals`.
+- El envío actual no usa `FormData` como cuerpo multipart ni adjunta archivos. Por lo tanto, todavía no puede enviar comprobante ni video.
+- El catálogo del frontend traduce los cuatro rótulos a `basic`, `featured_monthly`, `video_once` y `featured_video_combo`.
+- El formulario compartido contiene campos de perfil y autorización que sirven como referencia para el nuevo formulario comercial.
+
+### Estrategia de separación segura
+
+1. Mantener el modal y el manejador actuales como recorrido exclusivo de Presencia Básica, sin cambiar sus campos, validaciones, payload ni endpoint.
+2. Crear un segundo modal independiente para contratación comercial, con un solo formulario que atienda las tres modalidades pagas.
+3. Cambiar únicamente los disparadores de las tres tarjetas pagas y los CTA comerciales/audiovisuales para abrir el nuevo modal y preseleccionar el plan correspondiente.
+4. El nuevo formulario comercial enviará multipart a un endpoint nuevo y dedicado. No se conectará hasta que ese endpoint exista y haya sido probado en el backend.
+5. En el formulario comercial, mostrar periodicidad solo cuando corresponda; mostrar y exigir video solo en Video y Destacada + Video; mantener el comprobante separado y el pago siempre pendiente hasta la confirmación administrativa.
+6. No cambiar textos, campos ni comportamiento del recorrido Básico durante esta separación.
+
+### Criterio de aceptación del frontend
+
+- Hay exactamente dos formularios públicos.
+- Básica abre únicamente el formulario original y conserva su recorrido.
+- Las tres opciones pagas abren el mismo formulario comercial, con el plan correcto preseleccionado.
+- No aparece un tercer formulario ni se duplica el formulario comercial por modalidad.
+- La interfaz no afirma que un pago quedó confirmado por el solo hecho de adjuntar un comprobante.
+- Los formularios no se consideran listos para producción hasta que el endpoint multipart y la revisión administrativa de archivos estén implementados y probados.
