@@ -125,3 +125,10 @@
 .signup-status{font-size:11px;color:#77796d;line-height:1.5;margin-top:12px}
 body.signup-open{overflow:hidden}
 @media(max-width:560px){.signup-modal{padding:10px}.signup-panel{padding:26px 18px}.signup-fields{grid-template-columns:1fr;gap:12px}.signup-wide{grid-column:auto}}
+
+
+/* FORMULARIO COMERCIAL EN RAMA DE PREPARACIÓN */
+.commercial-modal-note{padding:12px 14px;background:#f1f4ec;border-left:3px solid var(--green)}
+#commercial-form [hidden]{display:none!important}
+#commercial-form input[type=file]{font-size:12px;background:#fffdf8}
+#commercial-form button:disabled{opacity:.58;cursor:not-allowed;transform:none}
