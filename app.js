@@ -366,22 +366,68 @@ const closeSignup = () => {
   signupModal?.setAttribute('aria-hidden','true');
   document.body.classList.remove('signup-open');
 };
+const commercialModal = document.querySelector('#formulario-comercial');
+const commercialPlan = document.querySelector('#commercial-plan');
+const commercialBillingWrap = document.querySelector('#commercial-billing-wrap');
+const commercialVideoWrap = document.querySelector('#commercial-video-wrap');
+const closeCommercial = () => {
+  commercialModal?.classList.remove('is-open');
+  commercialModal?.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('signup-open');
+};
+const openCommercial = plan => {
+  if (commercialPlan) commercialPlan.value = plan || '';
+  updateCommercialFields();
+  commercialModal?.classList.add('is-open');
+  commercialModal?.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('signup-open');
+  commercialModal?.querySelector('input')?.focus();
+};
+function updateCommercialFields() {
+  const plan = commercialPlan?.value || '';
+  const hasFeatured = plan === 'featured_monthly' || plan === 'featured_video_combo';
+  const hasVideo = plan === 'video_once' || plan === 'featured_video_combo';
+  if (commercialBillingWrap) commercialBillingWrap.hidden = !hasFeatured;
+  if (commercialVideoWrap) {
+    commercialVideoWrap.hidden = !hasVideo;
+    const videoInput = commercialVideoWrap.querySelector('input');
+    if (videoInput) videoInput.required = hasVideo;
+  }
+}
+commercialPlan?.addEventListener('change', updateCommercialFields);
 document.querySelectorAll('[data-plan]').forEach(link => {
   link.addEventListener('click', event => {
     event.preventDefault();
-    if (signupPlan) signupPlan.value = link.dataset.plan || '';
-    signupModal?.classList.add('is-open');
-    signupModal?.setAttribute('aria-hidden','false');
-    document.body.classList.add('signup-open');
-    signupModal?.querySelector('input')?.focus();
+    const selectedPlan = link.dataset.plan || '';
+    if (selectedPlan === 'Presencia Básica') {
+      if (signupPlan) signupPlan.value = 'Presencia Básica';
+      signupModal?.classList.add('is-open');
+      signupModal?.setAttribute('aria-hidden','false');
+      document.body.classList.add('signup-open');
+      signupModal?.querySelector('input')?.focus();
+      return;
+    }
+    const commercialPlanMap = {
+      'Presencia Destacada': 'featured_monthly',
+      'Movida en Video': 'video_once',
+      'Presencia integral': 'featured_video_combo'
+    };
+    openCommercial(commercialPlanMap[selectedPlan] || '');
   });
 });
 document.querySelector('.signup-close')?.addEventListener('click', closeSignup);
+document.querySelector('.commercial-close')?.addEventListener('click', closeCommercial);
 signupModal?.addEventListener('click', event => {
   if (event.target === signupModal) closeSignup();
 });
+commercialModal?.addEventListener('click', event => {
+  if (event.target === commercialModal) closeCommercial();
+});
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && signupModal?.classList.contains('is-open')) closeSignup();
+  if (event.key === 'Escape') {
+    if (signupModal?.classList.contains('is-open')) closeSignup();
+    if (commercialModal?.classList.contains('is-open')) closeCommercial();
+  }
 });
 signupForm?.addEventListener('submit', async event => {
   event.preventDefault();
