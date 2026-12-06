@@ -87,3 +87,14 @@ Antes de conectar el segundo formulario se requiere:
 - No aparece un tercer formulario ni se duplica el formulario comercial por modalidad.
 - La interfaz no afirma que un pago quedó confirmado por el solo hecho de adjuntar un comprobante.
 - Los formularios no se consideran listos para producción hasta que el endpoint multipart y la revisión administrativa de archivos estén implementados y probados.
+
+## Decisión de almacenamiento y capacidad (06/12/2026)
+
+- Disco del VPS: 96 GB totales, 21 GB usados y 76 GB disponibles al momento de la inspección.
+- El contenedor `movida-gestion-api` monta `/opt/movida-private/guia-cultural-holistica` en `/app/uploads/guia`.
+- La carpeta privada de la Guía ocupa actualmente 4 KB (prácticamente vacía).
+- Nginx tiene configurado actualmente `client_max_body_size 70M`; este valor es un límite general de recepción, no una cuota que deba aprovechar la Guía.
+- **Decisión de producto:** no alojar videos de profesionales en el VPS. El formulario comercial solicitará un enlace externo al video ya grabado y editado.
+- Los comprobantes serán los únicos adjuntos comerciales previstos para almacenamiento temporal privado, con límite reducido, acceso administrativo y política de eliminación/retención definida antes de habilitar la carga.
+- No aumentar el límite global de Nginx ni reservar espacio adicional para la Guía sin una necesidad técnica demostrada y aprobación de Movida.
+- La capacidad libre del VPS debe preservarse para el crecimiento de Movida Gestión y sus demás módulos.
