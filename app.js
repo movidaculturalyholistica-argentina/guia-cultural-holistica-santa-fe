@@ -370,6 +370,9 @@ const commercialModal = document.querySelector('#formulario-comercial');
 const commercialPlan = document.querySelector('#commercial-plan');
 const commercialBillingWrap = document.querySelector('#commercial-billing-wrap');
 const commercialVideoWrap = document.querySelector('#commercial-video-wrap');
+const commercialImagesWrap = document.querySelector('#commercial-images-wrap');
+const commercialImagesHelp = document.querySelector('#commercial-images-help');
+const commercialImagesInput = document.querySelector('#commercial-form input[name="images"]');
 const closeCommercial = () => {
   commercialModal?.classList.remove('is-open');
   commercialModal?.setAttribute('aria-hidden', 'true');
@@ -388,6 +391,9 @@ function updateCommercialFields() {
   const hasFeatured = plan === 'featured_monthly' || plan === 'featured_video_combo';
   const hasVideo = plan === 'video_once' || plan === 'featured_video_combo';
   if (commercialBillingWrap) commercialBillingWrap.hidden = !hasFeatured;
+  if (commercialImagesWrap) commercialImagesWrap.hidden = !hasFeatured;
+  if (commercialImagesHelp) commercialImagesHelp.hidden = !hasFeatured;
+  if (commercialImagesInput) commercialImagesInput.required = hasFeatured;
   if (commercialVideoWrap) {
     commercialVideoWrap.hidden = !hasVideo;
     const videoInput = commercialVideoWrap.querySelector('input');
