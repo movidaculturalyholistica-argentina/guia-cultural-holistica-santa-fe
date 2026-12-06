@@ -1,6 +1,7 @@
 
 const API_URL = 'https://gestion.movidaculturalyholistica.com.ar/api/professionals/public';
 const APPLICATION_URL = 'https://gestion.movidaculturalyholistica.com.ar/api/professionals';
+const COMMERCIAL_APPLICATION_URL = 'https://gestion.movidaculturalyholistica.com.ar/api/professionals/guia/commercial';
 
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
@@ -490,6 +491,113 @@ signupForm?.addEventListener('submit', async event => {
       result.message || 'Solicitud recibida. Quedará pendiente de revisión y aprobación de Movida Cultural y Holística.';
   } catch (error) {
     if (signupStatus) signupStatus.textContent = error.message || 'No pudimos enviar la solicitud. Intentá nuevamente.';
+  } finally {
+    if (submit) submit.disabled = false;
+  }
+});
+
+
+// Formulario comercial independiente de la inscripción Básica.
+const commercialForm = document.querySelector('#commercial-form');
+const commercialStatus = document.querySelector('#commercial-status');
+commercialForm?.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!commercialForm.reportValidity()) return;
+
+  const source = new FormData(commercialForm);
+  const plan = String(source.get('plan') || '');
+  const billing = String(source.get('billing_cycle') || 'monthly');
+  const paymentMethod = String(source.get('payment_method') || '');
+  const proof = source.get('payment_proof');
+  const images = commercialForm.querySelector('input[name="images"]')?.files;
+  const videoUrl = String(source.get('video_url') || '').trim();
+
+  const featured = plan === 'featured_monthly' || plan === 'featured_video_combo';
+  const includesVideo = plan === 'video_once' || plan === 'featured_video_combo';
+  if (!['featured_monthly', 'video_once', 'featured_video_combo'].includes(plan)) {
+    if (commercialStatus) commercialStatus.textContent = 'Seleccioná una modalidad comercial válida.';
+    return;
+  }
+  if (!proof || !proof.size) {
+    if (commercialStatus) commercialStatus.textContent = 'Adjuntá el comprobante de pago para continuar.';
+    return;
+  }
+  if (proof.size > 3 * 1024 * 1024) {
+    if (commercialStatus) commercialStatus.textContent = 'El comprobante no puede superar los 3 MB.';
+    return;
+  }
+  if (!['image/jpeg', 'image/png', 'application/pdf'].includes(proof.type)) {
+    if (commercialStatus) commercialStatus.textContent = 'El comprobante debe ser JPG, PNG o PDF.';
+    return;
+  }
+  if (featured && (!images || images.length < 1 || images.length > 8)) {
+    if (commercialStatus) commercialStatus.textContent = 'Para Presencia Destacada necesitás adjuntar entre 1 y 8 fotografías.';
+    return;
+  }
+  if (featured && [...images].some(file => file.size > 5 * 1024 * 1024 || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type))) {
+    if (commercialStatus) commercialStatus.textContent = 'Cada fotografía debe ser JPG, PNG o WEBP y no superar los 5 MB.';
+    return;
+  }
+  if (includesVideo && !videoUrl) {
+    if (commercialStatus) commercialStatus.textContent = 'Ingresá el enlace al video para continuar.';
+    return;
+  }
+  if (!paymentMethod) {
+    if (commercialStatus) commercialStatus.textContent = 'Seleccioná el medio de pago.';
+    return;
+  }
+
+  const areaMap = { Cultural: 'cultural', Holística: 'holistica', Ambas: 'ambas' };
+  const disciplines = String(source.get('disciplines') || '')
+    .split(/[,;\\n]+/)
+    .map(value => value.trim())
+    .filter(Boolean);
+  const offerCode = plan === 'featured_monthly' && billing === 'annual'
+    ? 'featured_annual'
+    : plan;
+
+  const payload = new FormData();
+  payload.append('public_name', String(source.get('public_name') || '').trim());
+  payload.append('profile_type', String(source.get('profile_type') || 'person'));
+  payload.append('province', String(source.get('province') || 'Santa Fe').trim());
+  payload.append('email', String(source.get('email') || '').trim());
+  payload.append('phone', String(source.get('whatsapp') || '').trim());
+  payload.append('whatsapp', String(source.get('whatsapp') || '').trim());
+  payload.append('locality', String(source.get('locality') || '').trim());
+  payload.append('area', areaMap[String(source.get('area') || '')] || '');
+  payload.append('disciplines', JSON.stringify(disciplines));
+  payload.append('presentation', String(source.get('description') || '').trim());
+  payload.append('website', String(source.get('website') || '').trim());
+  payload.append('instagram', String(source.get('instagram') || '').trim());
+  payload.append('facebook', String(source.get('facebook') || '').trim());
+  payload.append('offer_code', offerCode);
+  payload.append('payment_method', paymentMethod);
+  payload.append('authorization_accepted', 'true');
+  if (includesVideo) payload.append('video_url', videoUrl);
+  payload.append('payment_proof', proof, proof.name);
+  if (featured && images) {
+    [...images].forEach(file => payload.append('images', file, file.name));
+  }
+
+  const submit = commercialForm.querySelector('[type="submit"]');
+  if (submit) submit.disabled = true;
+  if (commercialStatus) commercialStatus.textContent = 'Enviando tu solicitud comercial de forma segura…';
+
+  try {
+    const response = await fetch(COMMERCIAL_APPLICATION_URL, {
+      method: 'POST',
+      body: payload
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(result.error || 'No pudimos recibir la solicitud. Revisá los datos e intentá nuevamente.');
+    }
+    commercialForm.reset();
+    updateCommercialFields();
+    if (commercialStatus) commercialStatus.textContent =
+      result.message || 'Solicitud recibida. Quedará pendiente de revisión; el pago se confirma únicamente después de verificarlo.';
+  } catch (error) {
+    if (commercialStatus) commercialStatus.textContent = error.message || 'No pudimos enviar la solicitud. Intentá nuevamente.';
   } finally {
     if (submit) submit.disabled = false;
   }
