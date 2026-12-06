@@ -53,7 +53,7 @@
         <label>Sitio web (opcional)<input name="website" type="url"></label>
         <label>Instagram (opcional)<input name="instagram"></label>
         <label>Facebook (opcional)<input name="facebook"></label>
-        <label class="signup-wide">Modalidad de participación<select name="plan" id="signup-plan" required><option value="">Seleccioná una modalidad</option><option>Presencia Básica</option><option>Presencia Destacada</option><option>Movida en Video</option><option>Presencia integral</option></select></label>
+        <label class="signup-wide">Modalidad de participación<select name="plan" id="signup-plan" required><option value="">Seleccioná una modalidad</option><option>Presencia Básica</option></select></label>
       </div>
       <div class="signup-consent signup-legal">
         <label>
@@ -68,6 +68,61 @@
       <p class="signup-privacy">Tus datos privados no se publican automáticamente. La solicitud queda sujeta a revisión.</p>
       <button class="btn btn-primary signup-submit" type="submit">Continuar con mi solicitud</button>
       <p class="signup-status" id="signup-status" role="status">Tu solicitud será recibida por Movida Gestión y quedará pendiente de revisión y aprobación.</p>
+    </form>
+  </div>
+</section>
+
+<section class="signup-modal" id="formulario-comercial" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="commercial-title">
+  <div class="signup-panel">
+    <button class="signup-close commercial-close" type="button" aria-label="Cerrar formulario comercial">×</button>
+    <span class="eyebrow">GUÍA CULTURAL Y HOLÍSTICA DE SANTA FE</span>
+    <h2 id="commercial-title">Contratá tu espacio en la Guía</h2>
+    <p class="signup-intro">Un único formulario para las tres propuestas comerciales. Tu solicitud quedará pendiente de revisión y el pago no se considerará confirmado por adjuntar un comprobante.</p>
+    <form id="commercial-form">
+      <div class="signup-fields">
+        <label>Nombre<input name="first_name" autocomplete="given-name" required></label>
+        <label>Apellido<input name="last_name" autocomplete="family-name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" required></label>
+        <label>País<input name="country" value="Argentina" required></label>
+        <label>Provincia<input name="province" value="Santa Fe" required></label>
+        <label>Localidad<input name="locality" required></label>
+        <label>Tipo de perfil<select name="profile_type" required><option value="">Seleccioná</option><option value="person">Profesional</option><option value="space">Espacio</option></select></label>
+        <label class="signup-wide">Nombre público o nombre del espacio<input name="public_name" required></label>
+        <label>Área<select name="area" required><option value="">Seleccioná</option><option value="Cultural">Cultural</option><option value="Holística">Holística</option><option value="Ambas">Ambas</option></select></label>
+        <label>Disciplinas o rubro<input name="disciplines" required></label>
+        <label class="signup-wide">Descripción breve<textarea name="description" rows="3" minlength="30" required></textarea></label>
+        <label>Sitio web (opcional)<input name="website" type="url"></label>
+        <label>Instagram (opcional)<input name="instagram"></label>
+        <label>Facebook (opcional)<input name="facebook"></label>
+        <label class="signup-wide">Modalidad comercial<select name="plan" id="commercial-plan" required>
+          <option value="">Seleccioná una modalidad</option>
+          <option value="featured_monthly">Presencia Destacada</option>
+          <option value="video_once">Movida en Video</option>
+          <option value="featured_video_combo">Presencia Destacada + Video</option>
+        </select></label>
+        <label class="signup-wide" id="commercial-billing-wrap" hidden>Periodicidad de Presencia Destacada<select name="billing_cycle" id="commercial-billing">
+          <option value="monthly">Mensual · $20.000 por mes</option>
+          <option value="annual">12 meses · $200.000</option>
+        </select></label>
+        <label class="signup-wide" id="commercial-video-wrap" hidden>Enlace al video (3 a 5 minutos, ya grabado y editado)<input name="video_url" type="url" placeholder="https://..." ></label>
+        <label class="signup-wide">Medio de pago<select name="payment_method" required>
+          <option value="">Seleccioná un medio de pago</option>
+          <option value="mercado_pago_qr">QR de Mercado Pago</option>
+          <option value="bank_transfer">Transferencia bancaria</option>
+          <option value="modo">MODO</option>
+          <option value="mercado_pago_card">Tarjeta mediante Mercado Pago</option>
+        </select></label>
+        <label class="signup-wide">Comprobante de pago (JPG, PNG o PDF)<input name="payment_proof" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"></label>
+      </div>
+      <div class="signup-consent signup-legal">
+        <label><input type="checkbox" name="authorization_accepted" value="true" required>
+          <span><strong>Autorización para publicación</strong><br>Autorizo a Movida Cultural y Holística a recibir, revisar y, una vez aprobada mi solicitud y confirmadas las condiciones comerciales, publicar los datos y materiales que proporciono para integrar la Guía Cultural y Holística de Santa Fe. Declaro que la información es veraz y que cuento con autorización para compartir los materiales suministrados. Comprendo que enviar la solicitud o adjuntar un comprobante no confirma el pago ni garantiza aprobación o publicación.</span>
+        </label>
+      </div>
+      <p class="signup-privacy">Los comprobantes serán tratados de forma privada. Los videos se entregan mediante enlace externo y no se alojan en el VPS de Movida.</p>
+      <button class="btn btn-primary signup-submit" type="submit" disabled>Formulario en preparación</button>
+      <p class="signup-status" id="commercial-status" role="status">Estamos terminando la conexión segura con Movida Gestión. Este formulario todavía no recibe solicitudes.</p>
     </form>
   </div>
 </section>
