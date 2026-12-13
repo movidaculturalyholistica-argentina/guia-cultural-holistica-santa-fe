@@ -1,7 +1,7 @@
 
 const API_URL = 'https://gestion.movidaculturalyholistica.com.ar/api/professionals/public';
 const APPLICATION_URL = 'https://aqllfnpvtlvjefknrzjf.supabase.co/functions/v1/registrar-inscripcion-guia';
-const TURNSTILE_SITE_KEY = 'PENDIENTE_CONFIGURAR_CLOUDFLARE';
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGtt2QglDxObEP1i';
 const COMMERCIAL_APPLICATION_URL = 'https://gestion.movidaculturalyholistica.com.ar/api/professionals/guia/commercial';
 
 const menuButton = document.querySelector('.menu-toggle');
