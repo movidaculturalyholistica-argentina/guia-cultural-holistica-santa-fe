@@ -557,6 +557,7 @@ function loadSignupTurnstile() {
     if (!window.turnstile || signupTurnstileWidgetId !== null) return;
     signupTurnstileWidgetId = window.turnstile.render(container, {
       sitekey: TURNSTILE_SITE_KEY,
+      action: 'guide_signup',
       callback: token => { signupTurnstileToken = token; },
       'expired-callback': () => { signupTurnstileToken = ''; },
       'error-callback': () => { signupTurnstileToken = ''; }
