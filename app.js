@@ -607,6 +607,7 @@ signupForm?.addEventListener('submit', async event => {
     instagram: String(form.get('instagram') || '').trim(),
     facebook: String(form.get('facebook') || '').trim(),
     authorization_accepted: form.get('authorization_accepted') === 'true',
+    privacy_accepted: form.get('privacy_accepted') === 'true',
     turnstile_token: signupTurnstileToken
   };
 
