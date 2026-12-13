@@ -89,11 +89,12 @@ Deno.serve(async (req: Request) => {
   const instagram = clean(body.instagram, 200);
   const facebook = clean(body.facebook, 200);
   const authorizationAccepted = body.authorization_accepted === true || body.authorization_accepted === "true";
+  const privacyAccepted = body.privacy_accepted === true || body.privacy_accepted === "true";
 
   if (!first_name || !last_name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       !whatsapp || !locality || !["person", "space"].includes(profile_type) || !public_name ||
-      !area || !disciplines || description.length < 30 || !authorizationAccepted) {
-    return jsonResponse({ error: "Faltan datos obligatorios o la autorización de publicación." }, 400, origin);
+      !area || !disciplines || description.length < 30 || !authorizationAccepted || !privacyAccepted) {
+    return jsonResponse({ error: "Completá los datos obligatorios y ambos consentimientos para continuar." }, 400, origin);
   }
 
   const url = Deno.env.get("SUPABASE_URL");
@@ -110,7 +111,7 @@ Deno.serve(async (req: Request) => {
     public_name, area, disciplines, description, website: website || null,
     instagram: instagram || null, facebook: facebook || null, plan: "basic",
     payment_status: "not_applicable", application_status: "pending",
-    publication_consent: true, privacy_consent: false,
+    publication_consent: true, privacy_consent: true,
   });
   if (error) {
     console.error("No se pudo registrar la solicitud:", error.message);
