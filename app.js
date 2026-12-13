@@ -1,6 +1,7 @@
 
 const API_URL = 'https://gestion.movidaculturalyholistica.com.ar/api/professionals/public';
-const APPLICATION_URL = 'https://gestion.movidaculturalyholistica.com.ar/api/professionals';
+const APPLICATION_URL = 'https://aqllfnpvtlvjefknrzjf.supabase.co/functions/v1/registrar-inscripcion-guia';
+const TURNSTILE_SITE_KEY = 'PENDIENTE_CONFIGURAR_CLOUDFLARE';
 const COMMERCIAL_APPLICATION_URL = 'https://gestion.movidaculturalyholistica.com.ar/api/professionals/guia/commercial';
 
 const menuButton = document.querySelector('.menu-toggle');
@@ -543,44 +544,74 @@ document.addEventListener('keydown', event => {
     if (commercialModal?.classList.contains('is-open')) closeCommercial();
   }
 });
+let signupTurnstileToken = '';
+let signupTurnstileWidgetId = null;
+
+function loadSignupTurnstile() {
+  const container = document.querySelector('#signup-turnstile');
+  if (!container || TURNSTILE_SITE_KEY.startsWith('PENDIENTE_')) {
+    if (container) container.textContent = 'Verificación antispam pendiente de configuración. La inscripción se habilitará cuando Movida complete este paso.';
+    return;
+  }
+  const renderWidget = () => {
+    if (!window.turnstile || signupTurnstileWidgetId !== null) return;
+    signupTurnstileWidgetId = window.turnstile.render(container, {
+      sitekey: TURNSTILE_SITE_KEY,
+      callback: token => { signupTurnstileToken = token; },
+      'expired-callback': () => { signupTurnstileToken = ''; },
+      'error-callback': () => { signupTurnstileToken = ''; }
+    });
+  };
+  if (window.turnstile) return renderWidget();
+  if (!document.querySelector('script[data-turnstile-loader]')) {
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    script.dataset.turnstileLoader = 'true';
+    script.onload = renderWidget;
+    document.head.appendChild(script);
+  }
+}
+loadSignupTurnstile();
+
 signupForm?.addEventListener('submit', async event => {
   event.preventDefault();
   if (!signupForm.reportValidity()) return;
+  if (!signupTurnstileToken) {
+    if (signupStatus) signupStatus.textContent = 'Completá la verificación antispam antes de enviar tu solicitud.';
+    return;
+  }
 
   const form = new FormData(signupForm);
-  const areaMap = { Cultural: 'cultural', Holística: 'holistica', Ambas: 'ambas' };
-  const planMap = {
-    'Presencia Básica': 'basic',
-    'Presencia Destacada': 'featured_monthly',
-    'Movida en Video': 'video_once',
-    'Presencia integral': 'featured_video_combo'
-  };
   const disciplines = String(form.get('disciplines') || '')
     .split(/[,;\\n]+/)
     .map(value => value.trim())
     .filter(Boolean);
 
   const payload = {
+    first_name: String(form.get('first_name') || '').trim(),
+    last_name: String(form.get('last_name') || '').trim(),
     public_name: String(form.get('public_name') || '').trim(),
     profile_type: String(form.get('profile_type') || 'person'),
+    country: String(form.get('country') || 'Argentina').trim(),
     province: String(form.get('province') || 'Santa Fe').trim(),
     email: String(form.get('email') || '').trim(),
-    phone: String(form.get('whatsapp') || '').trim(),
     whatsapp: String(form.get('whatsapp') || '').trim(),
     locality: String(form.get('locality') || '').trim(),
-    area: areaMap[String(form.get('area') || '')],
+    area: String(form.get('area') || ''),
     disciplines,
-    presentation: String(form.get('description') || '').trim(),
+    description: String(form.get('description') || '').trim(),
     website: String(form.get('website') || '').trim(),
     instagram: String(form.get('instagram') || '').trim(),
     facebook: String(form.get('facebook') || '').trim(),
-    offer_code: planMap[String(form.get('plan') || '')],
-    authorization_accepted: form.get('authorization_accepted') === 'true'
+    authorization_accepted: form.get('authorization_accepted') === 'true',
+    turnstile_token: signupTurnstileToken
   };
 
   const submit = signupForm.querySelector('[type="submit"]');
   if (submit) submit.disabled = true;
-  if (signupStatus) signupStatus.textContent = 'Enviando tu solicitud a Movida Gestión…';
+  if (signupStatus) signupStatus.textContent = 'Enviando tu solicitud segura a Movida…';
 
   try {
     const response = await fetch(APPLICATION_URL, {
@@ -594,9 +625,17 @@ signupForm?.addEventListener('submit', async event => {
     }
 
     signupForm.reset();
+    signupTurnstileToken = '';
+    if (window.turnstile && signupTurnstileWidgetId !== null) {
+      window.turnstile.reset(signupTurnstileWidgetId);
+    }
     if (signupStatus) signupStatus.textContent =
       result.message || 'Solicitud recibida. Quedará pendiente de revisión y aprobación de Movida Cultural y Holística.';
   } catch (error) {
+    signupTurnstileToken = '';
+    if (window.turnstile && signupTurnstileWidgetId !== null) {
+      window.turnstile.reset(signupTurnstileWidgetId);
+    }
     if (signupStatus) signupStatus.textContent = error.message || 'No pudimos enviar la solicitud. Intentá nuevamente.';
   } finally {
     if (submit) submit.disabled = false;
