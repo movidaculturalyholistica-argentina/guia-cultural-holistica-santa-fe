@@ -55,13 +55,7 @@ style.textContent = `
 }
 .profession
 …[1 chars truncated — re-run with head/grep/tail for full output]…
-disciplina o localidad.'
-        : 'Muy pronto vas a poder explorar los perfiles aprobados de Santa Fe.');
-
-    const link = document.createElement('a');
-    link.href = '#sumate';
-    link.className = 'text-link';
-    link.textContent = 'Sumá tu propuesta →';
+ent = 'Sumá tu propuesta →';
     directory.appendChild(link);
     return;
   }
@@ -347,7 +341,7 @@ signupForm?.addEventListener('submit', async event => {
     if (signupStatus) signupStatus.textContent =
       result.message || 'Solicitud recibida. Quedará pendiente de revisión y aprobación de Movida Cultural y Holística.';
   } catch (error) {
-    if (signupStatus) signupStatus.textContent = error.message || 'No pudimos enviar la solicitud. Intentá nuevamente.';
+    if (signupStatus) signupStatus.textContent = error instanceof TypeError ? 'No pudimos conectar con Movida Gestión. Revisá tu conexión e intentá nuevamente.' : (error.message || 'No pudimos enviar la solicitud. Intentá nuevamente.');
   } finally {
     if (submit) submit.disabled = false;
   }
@@ -455,7 +449,7 @@ commercialForm?.addEventListener('submit', async event => {
     if (commercialStatus) commercialStatus.textContent =
       result.message || 'Solicitud recibida. Quedará pendiente de revisión; el pago se confirma únicamente después de verificarlo.';
   } catch (error) {
-    if (commercialStatus) commercialStatus.textContent = error.message || 'No pudimos enviar la solicitud. Intentá nuevamente.';
+    if (commercialStatus) commercialStatus.textContent = error instanceof TypeError ? 'No pudimos conectar con Movida Gestión. Revisá tu conexión e intentá nuevamente.' : (error.message || 'No pudimos enviar la solicitud. Intentá nuevamente.');
   } finally {
     if (submit) submit.disabled = false;
   }
