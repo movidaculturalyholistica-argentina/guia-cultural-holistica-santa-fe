@@ -256,3 +256,128 @@ h1 em,h2 em{color:#5a42c7}
  .plan-card{border-radius:20px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.category-card,.btn-primary{transition:none}}
+
+
+
+/* RESPONSIVE REAL — escritorio, tablet y móvil */
+html,body{max-width:100%;overflow-x:hidden}
+img,video,iframe{max-width:100%}
+button,input,select,textarea{font:inherit}
+.hero-copy,.hero-video,.featured-copy,.video-copy{min-width:0}
+@media (max-width:1100px){
+ .site-header{padding-inline:4%}
+ .main-nav{gap:20px}
+ .hero{padding-inline:6%;gap:3%}
+ .hero-video{max-width:390px}
+ .section{padding-inline:6%}
+ .category-world{padding-inline:6%}
+ .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .featured{padding-inline:8%}
+ .video-section-expanded{padding-inline:7%}
+ .footer{padding-inline:6%}
+}
+@media (max-width:760px){
+ .social-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;padding:8px 12px;font-size:10px}
+ .site-header{height:74px;padding:0 5%;gap:12px}
+ .brand{min-width:0;flex:1}
+ .brand img{max-width:150px;max-height:52px}
+ .main-nav{display:none;position:absolute;left:0;right:0;top:100%;padding:18px 5% 22px;background:#fff;box-shadow:0 16px 24px #073b6320;flex-direction:column;gap:0;border-top:1px solid #d8edf3}
+ .main-nav.open{display:flex}
+ .main-nav a{padding:13px 4px;border-bottom:1px solid #e6f2f5}
+ .main-nav a:last-child{border-bottom:0}
+ .menu-toggle{display:block;flex:none;padding:8px 10px;cursor:pointer}
+ .header-cta{padding:11px 14px;font-size:10px;gap:8px}
+ .hero{min-height:0;grid-template-columns:minmax(0,1fr);padding:56px 7% 48px;gap:26px}
+ .hero-copy{max-width:680px}
+ .hero h1{font-size:clamp(40px,8vw,58px);letter-spacing:-1.8px}
+ .hero-copy>p{font-size:15px;margin:18px 0 24px}
+ .hero-note{margin-top:26px}
+ .hero-video{width:100%;max-width:420px;justify-self:center}
+ .trust-strip{grid-template-columns:1fr;padding:12px 7%}
+ .trust-strip div{padding:14px 4px;border-right:0;border-bottom:1px solid #ffffff45}
+ .trust-strip div:last-child{border-bottom:0}
+ .section{padding:70px 7%}
+ .section-heading{display:block;margin-bottom:28px}
+ .section-heading>p{max-width:600px;margin-top:15px}
+ .search-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ .search-field{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px}
+ .filter-field{min-width:0;border-right:0;padding:8px 10px}
+ .search-panel>.btn{grid-column:1/-1;width:100%}
+ .featured{padding:58px 7%;gap:30px;flex-direction:column;align-items:flex-start}
+ .featured-stamp{width:170px;height:170px;align-self:center}
+ .featured-stamp strong{font-size:22px}
+ .plans{padding-top:72px;padding-bottom:56px}
+ .plan-grid-four.plan-carousel-track{grid-auto-columns:minmax(0,1fr)}
+ .video-section-expanded{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:58px 7%}
+ .video-poster,.video-player{width:100%;max-width:420px;justify-self:center}
+ .video-copy h2{font-size:clamp(34px,7vw,44px)}
+ .video-actions{flex-wrap:wrap}
+ .footer-main{grid-template-columns:1fr 1fr;gap:30px}
+ .footer-brand{grid-column:1/-1}
+}
+@media (max-width:560px){
+ .social-bar{gap:5px 12px;font-size:9px}
+ .site-header{height:68px;padding-inline:4%}
+ .brand img{max-width:125px;max-height:46px}
+ .brand-fallback{font-size:11px;letter-spacing:1px}
+ .brand-fallback b{font-size:9px}
+ .header-cta{font-size:9px;padding:10px 11px}
+ .hero{padding:44px 6% 40px}
+ .hero h1{font-size:clamp(36px,10vw,48px);line-height:1.08;letter-spacing:-1.5px}
+ .hero-copy>p{font-size:14px}
+ .hero-actions{align-items:stretch;flex-direction:column;gap:15px}
+ .hero-actions .btn{width:100%}
+ .hero-actions .text-link{align-self:flex-start}
+ .hero-video{max-width:100%;padding:9px;border-radius:20px}
+ .hero-video-frame{aspect-ratio:16/10}
+ .hero-video-frame iframe{width:100%;height:100%;aspect-ratio:auto}
+ .hero-video>strong{font-size:17px}
+ .category-world{padding:58px 6%}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .category-card{min-height:145px;padding:14px;border-radius:17px}
+ .category-card strong{font-size:13px;overflow-wrap:anywhere}
+ .category-card small{font-size:9px}
+ .category-icon{font-size:31px}
+ .category-heading h2{font-size:34px;letter-spacing:-1px}
+ .section{padding:58px 6%}
+ .section-heading h2,.featured h2,.video-section h2,.final-cta h2{font-size:clamp(31px,8vw,39px);letter-spacing:-1.3px}
+ .search-panel{grid-template-columns:minmax(0,1fr)}
+ .search-field,.filter-field,.search-panel>.btn{grid-column:1}
+ .directory-intro{gap:12px;flex-wrap:wrap;font-size:9px}
+ .empty-state{padding:42px 16px}
+ .empty-state h3{font-size:19px}
+ .featured{padding:52px 6%}
+ .featured-stamp{width:145px;height:145px}
+ .featured-stamp strong{font-size:19px}
+ .plan-grid-four.plan-carousel-track{grid-auto-columns:88%;gap:13px;padding-right:8%;scroll-padding-left:0}
+ .plan-card{padding:25px 21px}
+ .plan-card h3{font-size:25px}
+ .plans-carousel-nav{justify-content:center;flex-wrap:wrap}
+ .video-section-expanded{padding:52px 6%}
+ .video-player{width:100%;max-width:100%;aspect-ratio:16/9}
+ .video-player iframe{width:100%;height:100%;aspect-ratio:auto}
+ .video-poster{max-width:100%}
+ .video-copy h2{font-size:34px}
+ .video-actions{align-items:stretch;flex-direction:column;gap:15px}
+ .video-actions .btn{width:100%}
+ .final-cta{padding:70px 6%}
+ .footer{padding:42px 6% 18px}
+ .footer-main{grid-template-columns:1fr;gap:24px}
+ .footer-brand{grid-column:auto}
+ .footer-brand .movida-logo{width:230px}
+ .signup-modal{padding:8px}
+ .signup-panel{padding:25px 17px}
+ .signup-fields{grid-template-columns:minmax(0,1fr)}
+ .signup-wide{grid-column:auto}
+}
+@media (max-width:360px){
+ .header-cta{max-width:122px;line-height:1.2;text-align:center}
+ .hero h1{font-size:34px}
+ .category-grid{gap:8px}
+ .category-card{padding:12px;min-height:138px}
+ .category-card strong{font-size:12px}
+ .plan-grid-four.plan-carousel-track{grid-auto-columns:94%;padding-right:4%}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
