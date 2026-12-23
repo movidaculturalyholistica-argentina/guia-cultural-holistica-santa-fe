@@ -116,7 +116,7 @@
 .signup-intro,.signup-privacy{font-size:13px;color:#667064;line-height:1.6}
 .signup-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
 .signup-fields label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;color:var(--deep)}
-.signup-fields input,.signup-fields select,.signup-fields textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:4px;background:#fffdf8;padding:12px;font:400 13px var(--body);color:var(--deep)}
+.signup-fields input,.signup-fields select,.signup-fields textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:4px;background:#fffdf8;padding:12px;font:400 13px var(--sans);color:var(--deep)}
 .signup-fields input:focus,.signup-fields select:focus,.signup-fields textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 .signup-wide{grid-column:1/-1}
 .signup-consent{display:flex;align-items:flex-start;gap:9px;margin:13px 0;font-size:11px;line-height:1.5;color:#4f5b50}
@@ -307,7 +307,7 @@ button,input,select,textarea{font:inherit}
  .featured-stamp{width:170px;height:170px;align-self:center}
  .featured-stamp strong{font-size:22px}
  .plans{padding-top:72px;padding-bottom:56px}
- .plan-grid-four.plan-carousel-track{grid-auto-columns:minmax(0,1fr)}
+ .plan-grid-four.plan-carousel-track{grid-auto-columns:minmax(260px,48%)}
  .video-section-expanded{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:58px 7%}
  .video-poster,.video-player{width:100%;max-width:420px;justify-self:center}
  .video-copy h2{font-size:clamp(34px,7vw,44px)}
